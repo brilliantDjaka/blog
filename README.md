@@ -1,6 +1,6 @@
 # Brilliant's Blog
 
-Personal blog built with [Hugo](https://gohugo.io/) and the [DoIt theme](https://github.com/HEIGE-PCloud/DoIt), hosted on GitHub Pages at **https://brilliantdjaka.github.io/blog/**.
+Personal blog built with [Hugo](https://gohugo.io/) and the [DoIt theme](https://github.com/HEIGE-PCloud/DoIt), hosted on GitHub Pages at **https://blog.brilliantdjaka.my.id/**.
 
 ## Requirements
 
@@ -10,13 +10,13 @@ Personal blog built with [Hugo](https://gohugo.io/) and the [DoIt theme](https:/
 
 ```bash
 devbox shell                 # enter the devbox environment
-hugo server -D               # live dev server (drafts included) -> http://localhost:1313/blog/
+hugo server -D               # live dev server (drafts included) -> http://localhost:1313/
 hugo --minify                # production build to public/
 ```
 
 Notes:
 
-- Site is served from the `/blog/` base path (see `baseURL` in `hugo.toml`), so the dev server URL includes `/blog/`.
+- Site is served from the root of its custom subdomain (see `baseURL` in `hugo.toml`), so the dev server URL is `http://localhost:1313/`.
 - The theme is a git submodule in `themes/DoIt`. Update it with:
   ```bash
   git submodule update --remote --merge themes/DoIt
@@ -32,7 +32,7 @@ Notes:
 
 ## Deployment (GitHub Pages)
 
-The repo is named `blog`, so GitHub Pages serves it at `https://brilliantdjaka.github.io/blog/`. The workflow `.github/workflows/hugo.yaml` builds the site and deploys it to Pages on every push to `main`.
+The repo is named `blog`, but the Pages site uses the custom domain `blog.brilliantdjaka.my.id`, which overrides the default `brilliantdjaka.github.io/blog/` path. The workflow `.github/workflows/hugo.yaml` builds the site and deploys it to Pages on every push to `main`. GitHub Pages redirects the old `brilliantdjaka.github.io/blog/*` URLs to the subdomain.
 
 ### 1. Create the repo and push
 
@@ -52,12 +52,15 @@ Via the web UI:
 
 1. Open the repo on GitHub → **Settings** → **Pages**.
 2. Under **Build and deployment** → **Source**, select **GitHub Actions**.
-3. Done. The existing `Build and deploy` workflow takes over deployment.
+3. Under **Custom domain**, enter `blog.brilliantdjaka.my.id` and save.
+4. Add a DNS `CNAME` record for `blog` pointing to `brilliantdjaka.github.io` (set it to DNS only when using Cloudflare).
+5. Enable **Enforce HTTPS** once GitHub finishes provisioning the certificate.
 
 Or via the CLI (equivalent):
 
 ```bash
 gh api repos/brilliantDjaka/blog/pages -X POST -f build_type=workflow
+gh api repos/brilliantDjaka/blog/pages -X PUT -f cname=blog.brilliantdjaka.my.id
 ```
 
 ### 3. Deploy
@@ -70,7 +73,7 @@ git add -A && git commit -m "post: my new post" && git push
 
 - Watch the run under **Actions** → "Build and deploy".
 - First deployment takes ~1–2 minutes; subsequent ones ~30–60s.
-- Site goes live at https://brilliantdjaka.github.io/blog/ (allow a few minutes for CDN propagation).
+- Site goes live at https://blog.brilliantdjaka.my.id/ (allow a few minutes for CDN and certificate propagation).
 
 ### Workflow details
 
@@ -78,7 +81,7 @@ git add -A && git commit -m "post: my new post" && git push
 
 - Checks out with `submodules: recursive` (fetches `themes/DoIt`) and full history (`fetch-depth: 0`, needed for `enableGitInfo`).
 - Installs Dart Sass, Hugo extended, Node.js, and npm dependencies (if a lockfile is present).
-- Builds with `--gc --minify` and `--baseURL` taken from the Pages config (resolves to `https://brilliantdjaka.github.io/blog`).
+- Builds with `--gc --minify` using the `baseURL` from `hugo.toml` (`https://blog.brilliantdjaka.my.id/`).
 - Uploads `public/` as the Pages artifact and deploys it.
 
 To change the Hugo/Sass/Node versions used in CI, edit the `env:` block at the top of the workflow.

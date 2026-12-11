@@ -11,8 +11,8 @@ tags: ["zram", "weekend", "linux"]
 categories: ["linux"]
 series: []
 
-featuredImage: "/blog/images/zram/zram-featured.jpg"
-featuredImagePreview: "/blog/images/zram/zram-featured.jpg"
+featuredImage: "/images/zram/zram-featured.jpg"
+featuredImagePreview: "/images/zram/zram-featured.jpg"
 
 toc:
   enable: true
@@ -141,11 +141,11 @@ Yes. `stress-ng` logged `using 13GB per stressor instance (total 13GB of 12.00GB
 ## The Result (Manual Test)
 Besides synthetic benchmark, I also try to prove zram with manual testing. I tried open 70 firefox tabs that opens youtube to fill ram as much as i can.
 Here's the screenshot
-![Screenshot From 2026-09-27 12-53-36.png](/blog/images/zram/Screenshot_From_2026-09-27_12-53-36_1790490127006_0.png)
+![Screenshot From 2026-09-27 12-53-36.png](/images/zram/Screenshot_From_2026-09-27_12-53-36_1790490127006_0.png)
 
 ### The Result
-![Screenshot From 2026-09-27 12-50-39.png](/blog/images/zram/Screenshot_From_2026-09-27_12-50-39_1790490159297_0.png)
-![Screenshot From 2026-09-27 12-54-34.png](/blog/images/zram/Screenshot_From_2026-09-27_12-54-34_1790490165208_0.png)
+![Screenshot From 2026-09-27 12-50-39.png](/images/zram/Screenshot_From_2026-09-27_12-50-39_1790490159297_0.png)
+![Screenshot From 2026-09-27 12-54-34.png](/images/zram/Screenshot_From_2026-09-27_12-54-34_1790490165208_0.png)
 My total ram usage was 13.1 GB out of 16.1 GB, this may seem like there's still ram available, but if you see on the second screenshot. There's actually 4.5GB ram compressed on the zram. **So total of my RAM usage was 13.1 + 4.5 = 17.6 GB proofing that zram works. 4.5GB ram was compressed into 1.3G swap space.** So we achieved 3.46 compression ratio (worst than the benchmark says 5.33 ratio, but after all it's still good thing ram could be compressed)
 
 ## How you can get benefit of this article
@@ -161,4 +161,4 @@ swap-priority=100
 zram-size=ram * 3 / 2
 ```
 After that just reboot your system and zram should be enabled. You can check by running command `zramctl`
-![image.png](/blog/images/zram/image_1790503551933_0.png)
+![image.png](/images/zram/image_1790503551933_0.png)

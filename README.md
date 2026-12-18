@@ -1,3 +1,15 @@
+# ⚠️ Deprecated
+
+This repository is no longer maintained. The portfolio and blog have moved to a new Toha-based site:
+
+- **New site:** https://brilliantdjaka.my.id/
+- **New blog:** https://brilliantdjaka.my.id/blog/
+- **New repository:** https://github.com/brilliantDjaka/personal-website
+
+This repository is archived for historical reference only.
+
+---
+
 # Brilliant's Blog
 
 Personal blog built with [Hugo](https://gohugo.io/) and the [DoIt theme](https://github.com/HEIGE-PCloud/DoIt), hosted on GitHub Pages at **https://blog.brilliantdjaka.my.id/**.
